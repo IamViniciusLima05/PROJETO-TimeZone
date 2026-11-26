@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimeZone | Fusos horários</title>
+  <meta name="description" content="Compare o horário de várias cidades, arraste a linha do tempo para simular outro horário e encontre o melhor horário para reuniões.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <div>
+        <h1 class="marca">🌐 TimeZone</h1>
+        <p class="sub" id="sub">Horário de agora em cada cidade</p>
+      </div>
+      <div class="controles">
+        <label class="formato"><input type="checkbox" id="h12"> 12h (AM/PM)</label>
+        <button class="btn ghost" id="agora" hidden>⟲ Voltar para agora</button>
+      </div>
+    </header>
+
+    <section class="simular" aria-label="Simular outro horário">
+      <div class="simular__topo">
+        <span>Arraste para simular outro horário <small>(no fuso da primeira cidade)</small></span>
+        <input type="date" id="data" aria-label="Data simulada">
+      </div>
+      <input type="range" id="deslocar" min="-720" max="720" step="15" value="0" aria-label="Deslocar horário em minutos">
+      <div class="marcas"><span>−12h</span><span>−6h</span><span>agora</span><span>+6h</span><span>+12h</span></div>
+    </section>
+
+    <ul class="cidades" id="cidades"></ul>
+
+    <form class="add" id="form-add" autocomplete="off">
+      <input id="busca" list="sugestoes" placeholder="Adicionar cidade ou fuso (ex.: Tóquio, Londres, America/Bogota)" aria-label="Adicionar cidade">
+      <datalist id="sugestoes"></datalist>
+      <button class="btn">Adicionar</button>
+    </form>
+
+    <section class="reuniao" aria-labelledby="t-reuniao">
+      <h2 id="t-reuniao">Planejar reunião</h2>
+      <p class="dica">Verde = horário comercial (9h–18h) · amarelo = cedo ou tarde · cinza = madrugada. Clique numa hora para simular.</p>
+      <div class="grade-wrap"><table class="grade" id="grade"></table></div>
+      <p class="melhor" id="melhor"></p>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
